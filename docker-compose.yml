@@ -1,0 +1,27 @@
+# WAHA — WhatsApp HTTP API untuk FinSnap.
+#
+#   docker compose up -d
+#   python scripts/waha_setup.py --webhook https://<url-publik>/webhook/whatsapp
+#   python scripts/waha_setup.py --qr
+#
+# WAHA_API_KEY di sini harus sama dengan yang ada di .env FinSnap.
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: finsnap-waha
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      # dashboard & swagger dimatikan supaya port 3000 tidak jadi permukaan serang
+      WAHA_DASHBOARD_ENABLED: "false"
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      # sesi disimpan supaya tidak perlu scan QR ulang tiap restart
+      WHATSAPP_RESTART_ALL_SESSIONS: "true"
+      TZ: Asia/Jakarta
+    volumes:
+      - waha-sessions:/app/.sessions
+
+volumes:
+  waha-sessions:

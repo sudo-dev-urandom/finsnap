@@ -1,0 +1,13 @@
+fastapi>=0.118
+uvicorn[standard]>=0.34
+sqlalchemy>=2.0.41
+pymysql>=1.1.1
+cryptography>=44.0          # dipakai pymysql untuk auth caching_sha2_password
+pydantic>=2.12
+pydantic-settings>=2.7
+email-validator>=2.2
+pyjwt>=2.10
+httpx>=0.28
+python-multipart>=0.0.20
+pytest>=8.3
+pytest-asyncio>=0.25
